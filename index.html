@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索大阪 - 魅力水之都</title>
+
+    <!-- PWA: Web App Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- PWA: 主題色與行動裝置顯示設定 -->
+    <meta name="theme-color" content="#db2777">
+    <meta name="description" content="體驗日本關西的熱情與活力，探索大阪必去景點、特色美食與實用旅遊錦囊。">
+
+    <!-- PWA: iOS Safari 支援（Add to Home Screen） -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="大阪旅人">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192.png">
+
+    <!-- PWA: 一般網站 Icon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-pattern {
+            background-color: #fdf2f8;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='#fbcfe8' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .section-transition {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section-transition:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-pink-600 flex items-center gap-2">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        大阪旅人
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-pink-600 font-medium transition-colors">首頁</a>
+                    <a href="#attractions" class="text-gray-600 hover:text-pink-600 font-medium transition-colors">必去景點</a>
+                    <a href="#food" class="text-gray-600 hover:text-pink-600 font-medium transition-colors">特色美食</a>
+                    <a href="#tips" class="text-gray-600 hover:text-pink-600 font-medium transition-colors">旅遊錦囊</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <!-- Mobile menu button (Simplified for this example) -->
+                    <button class="text-gray-600 hover:text-pink-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative pt-24 pb-32 flex items-center justify-center min-h-[80vh] overflow-hidden">
+        <!-- Background Image (Using a stylized placeholder for aesthetics) -->
+        <div class="absolute inset-0 z-0">
+             <img src="https://images.unsplash.com/photo-1590253232230-80bc00473523?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Osaka Castle" class="w-full h-full object-cover opacity-80">
+             <div class="absolute inset-0 bg-gradient-to-r from-pink-900/70 to-purple-900/60"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight drop-shadow-lg">
+                探索 <span class="text-pink-300">大阪</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-100 mb-10 max-w-2xl mx-auto drop-shadow-md">
+                體驗日本關西的熱情與活力。從歷史古城到霓虹閃爍的現代街區，感受「天下廚房」的無窮魅力。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#attractions" class="px-8 py-4 bg-pink-600 text-white rounded-full font-bold text-lg hover:bg-pink-700 transition-all shadow-lg hover:shadow-pink-500/50 transform hover:-translate-y-1">
+                    開始探索
+                </a>
+                <a href="#food" class="px-8 py-4 bg-white/20 backdrop-blur-md border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:text-pink-900 transition-all shadow-lg">
+                    尋找美食
+                </a>
+            </div>
+        </div>
+        
+        <!-- Decorative element -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-[50px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,121.32,201.2,110.2Z" class="fill-gray-50"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Attractions Section -->
+    <section id="attractions" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">必去景點</h2>
+                <div class="w-24 h-1 bg-pink-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">大阪融合了深厚的歷史底蘊與前衛的現代娛樂，每個角落都充滿驚喜。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg section-transition group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590253232230-80bc00473523?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="大阪城" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold text-pink-600">歷史文化</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">大阪城 (Osaka Castle)</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">日本最著名的城堡之一，見證了日本歷史的風雲變幻。春天櫻花盛開時，更是絕佳的賞櫻勝地。城內展示了豐臣秀吉的歷史文物。</p>
+                        <a href="#" class="text-pink-600 font-semibold hover:text-pink-700 inline-flex items-center gap-1">
+                            了解更多 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg section-transition group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1570459027562-4a916cc6113f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="道頓堀" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold text-pink-600">購物/美食</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">道頓堀 (Dotonbori)</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">大阪的代名詞！著名的固力果跑跑人看板、誇張的立體招牌，以及無數的街頭美食，是體驗大阪活力的最佳地點。</p>
+                        <a href="#" class="text-pink-600 font-semibold hover:text-pink-700 inline-flex items-center gap-1">
+                            了解更多 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg section-transition group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1624253321171-1be53e12f5f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="環球影城" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold text-pink-600">主題樂園</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">日本環球影城 (USJ)</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">世界級的主題樂園，擁有超級任天堂世界、哈利波特魔法世界等熱門園區，為全家大小帶來難忘的歡樂時光。</p>
+                        <a href="#" class="text-pink-600 font-semibold hover:text-pink-700 inline-flex items-center gap-1">
+                            了解更多 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="py-20 bg-white hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+             <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">天下廚房・特色美食</h2>
+                <div class="w-24 h-1 bg-pink-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">大阪人有「吃到破產」的說法，可見這裡的美食多麼令人無法抗拒。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <!-- Food Item 1 -->
+                    <div class="flex gap-4 items-start bg-white p-4 rounded-xl shadow-sm border border-pink-100 hover:shadow-md transition-shadow">
+                        <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
+                            <!-- Placeholder image for Takoyaki -->
+                            <img src="https://images.unsplash.com/photo-1593351441865-4f469248f219?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="章魚燒" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900 mb-1">章魚燒 (Takoyaki)</h4>
+                            <p class="text-gray-600 text-sm">外皮酥脆、內餡軟糯，包裹著大塊章魚，淋上特製醬汁、美乃滋和柴魚片，是大阪最具代表性的街頭小吃。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Food Item 2 -->
+                    <div class="flex gap-4 items-start bg-white p-4 rounded-xl shadow-sm border border-pink-100 hover:shadow-md transition-shadow">
+                        <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
+                            <!-- Placeholder image for Okonomiyaki -->
+                            <img src="https://images.unsplash.com/photo-1558234394-d130d2217c24?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="大阪燒" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900 mb-1">大阪燒 (Okonomiyaki)</h4>
+                            <p class="text-gray-600 text-sm">將高麗菜、麵糊、肉片或海鮮混合後在鐵板上煎烤，最後塗上濃郁醬汁，份量十足，是帶來滿滿飽足感的平民美食。</p>
+                        </div>
+                    </div>
+
+                    <!-- Food Item 3 -->
+                    <div class="flex gap-4 items-start bg-white p-4 rounded-xl shadow-sm border border-pink-100 hover:shadow-md transition-shadow">
+                        <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
+                            <!-- Placeholder image for Kushikatsu -->
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="串炸" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900 mb-1">串炸 (Kushikatsu)</h4>
+                            <p class="text-gray-600 text-sm">發源於新世界地區。將各種食材裹上麵衣酥炸，沾取公用醬汁食用（注意：醬汁只能沾一次！）。搭配生高麗菜解膩。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative hidden md:block">
+                    <!-- Decorative large image -->
+                    <div class="absolute inset-0 bg-pink-200 rounded-3xl transform rotate-3 scale-105 opacity-50"></div>
+                    <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Japanese Food Spread" class="relative z-10 rounded-3xl shadow-2xl object-cover h-[500px] w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Tips Section -->
+    <section id="tips" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <!-- Abstract background decoration -->
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">實用旅遊錦囊</h2>
+                <div class="w-24 h-1 bg-pink-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-gray-300 max-w-2xl mx-auto">讓您的大阪之旅更加順暢的實用資訊。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tip 1 -->
+                <div class="bg-gray-800/50 backdrop-blur-md p-8 rounded-2xl border border-gray-700 hover:border-pink-500 transition-colors">
+                    <div class="w-12 h-12 bg-pink-900/50 text-pink-400 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">最佳旅遊季節</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        春季 (3-5月) 櫻花盛開，秋季 (9-11月) 楓葉轉紅，氣候最為宜人。夏季較炎熱潮濕，冬季則較為寒冷但鮮少下雪。
+                    </p>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="bg-gray-800/50 backdrop-blur-md p-8 rounded-2xl border border-gray-700 hover:border-pink-500 transition-colors">
+                    <div class="w-12 h-12 bg-pink-900/50 text-pink-400 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">交通出行</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        購買 ICOCA 或使用 Apple Pay 綁定 Suica 卡，可方便搭乘地鐵和巴士。若行程集中，可考慮購買「大阪周遊卡」包含交通與多個景點門票。
+                    </p>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="bg-gray-800/50 backdrop-blur-md p-8 rounded-2xl border border-gray-700 hover:border-pink-500 transition-colors">
+                    <div class="w-12 h-12 bg-pink-900/50 text-pink-400 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">購物退稅</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        在日本同一家店鋪消費滿 5000 日圓 (未稅) 即可辦理退稅。記得隨身攜帶護照正本，結帳時向店員出示以辦理免稅手續。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-12 border-t border-gray-800 text-gray-400 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-center items-center gap-2 mb-6 text-white">
+                <svg class="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="text-xl font-bold">大阪旅人</span>
+            </div>
+            <p class="mb-6">探索水之都的無限魅力，品嚐天下廚房的絕佳美味。</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Facebook</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Twitter</a>
+            </div>
+            <p class="text-sm">© 2024 大阪旅遊指南範例. 僅供展示用途.</p>
+        </div>
+    </footer>
+
+    <!-- Simple Script for Smooth Scrolling Offset if needed -->
+    <script>
+        // Smooth scrolling for anchor links is handled by CSS (scroll-behavior: smooth)
+        // This script is to adjust scroll position for fixed header if needed for fine-tuning
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Adjust offset for navbar height (approx 64px)
+                    const headerOffset = 64; 
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+
+    <!-- PWA: 註冊 Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => {
+                        console.log('Service Worker 註冊成功，範圍：', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker 註冊失敗：', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
